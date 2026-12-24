@@ -8,26 +8,147 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header id="home">
-        <!-- TODO: Logo, navigation và số lượng trong giỏ -->
+    <header id="home" class="border-bottom py-3">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center">
+            <img src="assets/images/logo.png" alt="Logo" width="200">
+            <nav>
+                <a href="#home">Trang chủ</a>
+                <a href="#catalog">Thực đơn</a>
+                <a href="#contact">Liên hệ</a>
+            </nav>
+            <a href="#cart">Giỏ hàng <span id="soluong" class="badge">0</span></a>
+        </div>
     </header>
+
     <main>
         <section id="hero">
-            <!-- TODO: Banner, tiêu đề, mô tả, nút liên kết -->
+            <div class="container">
+                <h1>Trải nghiệm hương vị cà phê đích thực</h1>
+                <p>Cà phê nguyên chất, đồ uống đặc sắc và không gian ấm cúng.</p>
+                <a href="#catalog" class="nut">Khám phá thực đơn →</a>
+            </div>
         </section>
-        <section id="catalog">
-            <!-- TODO: 3 cards theo mockup.png -->
+
+        <section id="catalog" class="container py-4">
+            <h2 class="text-center mb-4">Thực đơn nổi bật</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="assets/images/item-01.jpg" alt="Cà phê sữa đá">
+                        <div class="card-body">
+                            <h5>Cà phê sữa đá</h5>
+                            <p>Đậm đà, thơm ngon, đúng vị Việt.</p>
+                            <p class="gia">35.000 đ</p>
+                            <button class="nut w-100" onclick="them(0)">+ Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="assets/images/item-02.jpg" alt="Matcha Latte">
+                        <div class="card-body">
+                            <h5>Matcha Latte</h5>
+                            <p>Vị trà xanh thanh mát, béo nhẹ.</p>
+                            <p class="gia">55.000 đ</p>
+                            <button class="nut w-100" onclick="them(1)">+ Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="assets/images/item-03.jpg" alt="Bánh Tiramisu">
+                        <div class="card-body">
+                            <h5>Bánh Tiramisu</h5>
+                            <p>Mềm mịn, hương vị Ý đặc trưng.</p>
+                            <p class="gia">65.000 đ</p>
+                            <button class="nut w-100" onclick="them(2)">+ Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
-        <section id="cart">
-            <!-- TODO: Bảng giỏ hàng, tổng tiền và nút thao tác -->
-        </section>
-        <section id="checkout">
-            <!-- TODO: Form thông tin khách hàng -->
-        </section>
+
+        <div class="nen py-4">
+            <div class="container row g-4 mx-auto">
+                <section id="cart" class="col-lg-8">
+                    <div class="khung">
+                        <h4>Giỏ hàng của bạn</h4>
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <tr>
+                                    <th>Món</th>
+                                    <th>Đơn giá</th>
+                                    <th>Số lượng</th>
+                                    <th>Thành tiền</th>
+                                    <th></th>
+                                </tr>
+                                <tr id="dong0">
+                                    <td><img src="assets/images/item-01.jpg" alt="Cà phê sữa đá" width="40"> Cà phê sữa đá</td>
+                                    <td>35.000 đ</td>
+                                    <td>
+                                        <button onclick="tru(0)">-</button>
+                                        <span id="sl0">0</span>
+                                        <button onclick="cong(0)">+</button>
+                                    </td>
+                                    <td id="tien0">0 đ</td>
+                                    <td><button onclick="xoa(0)">Xóa</button></td>
+                                </tr>
+                                <tr id="dong1">
+                                    <td><img src="assets/images/item-02.jpg" alt="Matcha Latte" width="40"> Matcha Latte</td>
+                                    <td>55.000 đ</td>
+                                    <td>
+                                        <button onclick="tru(1)">-</button>
+                                        <span id="sl1">0</span>
+                                        <button onclick="cong(1)">+</button>
+                                    </td>
+                                    <td id="tien1">0 đ</td>
+                                    <td><button onclick="xoa(1)">Xóa</button></td>
+                                </tr>
+                                <tr id="dong2">
+                                    <td><img src="assets/images/item-03.jpg" alt="Bánh Tiramisu" width="40"> Bánh Tiramisu</td>
+                                    <td>65.000 đ</td>
+                                    <td>
+                                        <button onclick="tru(2)">-</button>
+                                        <span id="sl2">0</span>
+                                        <button onclick="cong(2)">+</button>
+                                    </td>
+                                    <td id="tien2">0 đ</td>
+                                    <td><button onclick="xoa(2)">Xóa</button></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <button onclick="xoaHet()">Xóa giỏ hàng</button>
+                        <h5 class="text-end">Tổng tiền: <span id="tong" class="gia">0 đ</span></h5>
+                    </div>
+                </section>
+
+                <section id="checkout" class="col-lg-4">
+                    <div class="khung">
+                        <h4>Thông tin đặt hàng</h4>
+                        <form onsubmit="datHang(); return false;" novalidate>
+                            <label for="ten">Họ và tên *</label>
+                            <input type="text" id="ten" class="form-control mb-3" placeholder="Nhập họ và tên">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" class="form-control mb-3" placeholder="name@example.com">
+                            <label for="sdt">Số điện thoại *</label>
+                            <input type="text" id="sdt" class="form-control mb-3" placeholder="Nhập 10 chữ số">
+                            <button type="submit" class="nut w-100">Đặt hàng</button>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </div>
     </main>
-    <footer id="contact">
-        <!-- TODO: Thương hiệu, liên hệ, CSE122 -->
+
+    <footer id="contact" class="py-4">
+        <div class="container">
+            <h5>Bean &amp; Brew</h5>
+            <p>Cà phê nguyên chất, đồ uống đặc sắc và không gian ấm cúng.</p>
+            <p>Hà Nội, Việt Nam</p>
+            <p class="text-center">© 2026 Bean &amp; Brew · CSE122 – Đại học Thủy Lợi</p>
+        </div>
     </footer>
+
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
     <script src="js/app.js"></script>
 </body>
