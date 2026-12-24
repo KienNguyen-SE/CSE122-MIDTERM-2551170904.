@@ -1,1 +1,49 @@
-/* Bài thi CSE122: viết CSS tại đây. */
+a {
+    text-decoration: none;
+    margin: 0 10px;
+    color: black;
+}
+
+#hero {
+    height: 350px;
+    background-image: url("../assets/images/banner.jpg");
+    background-size: cover;
+    color: white;
+    padding-top: 100px;
+}
+
+.nut {
+    background-color: #97400b;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+}
+.nut:hover {
+    background-color: #48240f;
+    color: white;
+}
+
+.card img {
+    height: 200px;
+    object-fit: contain;
+}
+
+.gia {
+    color: #97400b;
+    font-weight: bold;
+}
+
+.khung{
+    border: 1px solid gray;
+    padding: 15px;
+    background-color: white;
+}
+.nen{
+    background-color: #fff8ef;
+}
+
+footer {
+    background-color: #48240f;
+    color: white;
+    text-align: center;
+}
